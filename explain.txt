@@ -1,0 +1,193 @@
+====== Web assembly (WASM) and RUST installation ======
+
+WebAssembly (WASM) is a binary instruction format designed to run code at near-native speed inside web browsers and other environments.
+Think of it as a low-level virtual machine that runs code compiled from languages like C, C++, Rust, Go, Zig, etc.. Instead of writing WASM by hand, developers usually write code in one of these languages, then compile it into .wasm files that browsers (or other runtimes) can execute.
+
+bash: cargo: command not found
+means Rust (and its package manager cargo) is not installed or not available in your shell’s PATH.
+
+Here’s how you can fix it step by step:
+
+1. Install Rust and Cargo
+The official way is via rustup:
+
+bash
+Copy code
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+During installation, press 1 to proceed with the default setup.
+
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+mss-MacBook:webdev8hours michelkadi$ cd wasm
+mss-MacBook:wasm michelkadi$ cargo new --lib wasm_add
+bash: cargo: command not found
+mss-MacBook:wasm michelkadi$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+info: downloading installer
+
+1
+Welcome to Rust!
+
+This will download and install the official compiler for the Rust
+programming language, and its package manager, Cargo.
+
+Rustup metadata and toolchains will be installed into the Rustup
+home directory, located at:
+
+  /Users/michelkadi/.rustup
+
+This can be modified with the RUSTUP_HOME environment variable.
+
+The Cargo home directory is located at:
+
+  /Users/michelkadi/.cargo
+
+This can be modified with the CARGO_HOME environment variable.
+
+The cargo, rustc, rustup and other commands will be added to
+Cargo's bin directory, located at:
+
+  /Users/michelkadi/.cargo/bin
+
+This path will then be added to your PATH environment variable by
+modifying the profile files located at:
+
+  /Users/michelkadi/.profile
+  /Users/michelkadi/.zshenv
+
+You can uninstall at any time with rustup self uninstall and
+these changes will be reverted.
+
+Current installation options:
+
+
+   default host triple: x86_64-apple-darwin
+     default toolchain: stable (default)
+               profile: default
+  modify PATH variable: yes
+
+1) Proceed with standard installation (default - just press enter)
+2) Customize installation
+3) Cancel installation
+>
+info: profile set to 'default'
+info: default host triple is x86_64-apple-darwin
+info: syncing channel updates for 'stable-x86_64-apple-darwin'
+926.7 KiB / 926.7 KiB (100 %) 528.7 KiB/s in  2s         
+info: latest update on 2025-09-18, rust version 1.90.0 (1159e78c4 2025-09-14)
+info: downloading component 'cargo'
+  8.7 MiB /   8.7 MiB (100 %) 512.0 KiB/s in 19s         
+info: downloading component 'clippy'
+  3.0 MiB /   3.0 MiB (100 %) 418.6 KiB/s in  8s         
+info: downloading component 'rust-docs'
+ 20.5 MiB /  20.5 MiB (100 %) 304.1 KiB/s in 54s             
+info: downloading component 'rust-std'
+ 28.8 MiB /  28.8 MiB (100 %) 467.1 KiB/s in  1m 29s         
+info: downloading component 'rustc'
+ 72.9 MiB /  72.9 MiB (100 %) 513.4 KiB/s in  2m 51s             
+info: downloading component 'rustfmt'
+  1.7 MiB /   1.7 MiB (100 %) 436.8 KiB/s in  5s         
+info: installing component 'cargo'
+info: installing component 'clippy'
+info: installing component 'rust-docs'
+ 20.5 MiB /  20.5 MiB (100 %)   2.3 MiB/s in  8s         
+info: installing component 'rust-std'
+ 28.8 MiB /  28.8 MiB (100 %)   9.2 MiB/s in  3s         
+info: installing component 'rustc'
+ 72.9 MiB /  72.9 MiB (100 %)   9.5 MiB/s in  8s         
+info: installing component 'rustfmt'
+info: default toolchain set to 'stable-x86_64-apple-darwin'
+
+  stable-x86_64-apple-darwin installed - rustc 1.90.0 (1159e78c4 2025-09-14)
+
+
+Rust is installed now. Great!
+
+To get started you may need to restart your current shell.
+This would reload your PATH environment variable to include
+Cargo's bin directory ($HOME/.cargo/bin).
+
+To configure your current shell, you need to source
+the corresponding env file under $HOME/.cargo.
+
+This is usually done by running one of the following (note the leading DOT):
+. "$HOME/.cargo/env"            # For sh/bash/zsh/ash/dash/pdksh
+source "$HOME/.cargo/env.fish"  # For fish
+source $"($nu.home-path)/.cargo/env.nu"  # For nushell
+mss-MacBook:wasm michelkadi$ 1source $HOME/.cargo/env
+bash: 1source: command not found
+mss-MacBook:wasm michelkadi$ source $HOME/.cargo/env
+mss-MacBook:wasm michelkadi$ cargo new --lib wasm_add
+    Creating library `wasm_add` package
+note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+mss-MacBook:wasm michelkadi$ cd wasm_add
+mss-MacBook:wasm_add michelkadi$ wasm-pack build --target web
+bash: wasm-pack: command not found
+mss-MacBook:wasm_add michelkadi$ 
+mss-MacBook:wasm_add michelkadi$ wasm-pack build --target web
+bash: wasm-pack: command not found
+mss-MacBook:wasm_add michelkadi$ curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+info: downloading wasm-pack
+curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+info: successfully installed wasm-pack to `/Users/michelkadi/.cargo/bin/wasm-pack`
+mss-MacBook:wasm_add michelkadi$ curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+info: downloading wasm-pack
+info: existing wasm-pack installation found at `/Users/michelkadi/.cargo/bin/wasm-pack`
+info: would you like to overwrite this file? [y/N]: 
+aborting installation
+Caused by: aborting installation
+mss-MacBook:wasm_add michelkadi$ wasm-pack --version
+wasm-pack 0.13.1
+mss-MacBook:wasm_add michelkadi$ wasm-pack build --target web
+[INFO]: 🎯  Checking for the Wasm target...
+info: downloading component 'rust-std' for 'wasm32-unknown-unknown'
+info: installing component 'rust-std' for 'wasm32-unknown-unknown'
+ 20.2 MiB /  20.2 MiB (100 %)   8.9 MiB/s in  2s         
+[INFO]: 🌀  Compiling to Wasm...
+   Compiling wasm-bindgen-shared v0.2.104
+   Compiling proc-macro2 v1.0.101
+   Compiling unicode-ident v1.0.19
+   Compiling quote v1.0.41
+   Compiling rustversion v1.0.22
+   Compiling log v0.4.28
+   Compiling bumpalo v3.19.0
+   Compiling once_cell v1.21.3
+   Compiling cfg-if v1.0.3
+   Compiling wasm-bindgen v0.2.104
+   Compiling syn v2.0.106
+   Compiling wasm-bindgen-backend v0.2.104
+   Compiling wasm-bindgen-macro-support v0.2.104
+   Compiling wasm-bindgen-macro v0.2.104
+   Compiling wasm_add v0.1.0 (/Users/michelkadi/webdev8hours/wasm/wasm_add)
+    Finished `release` profile [optimized] target(s) in 24.40s
+[INFO]: ⬇️  Installing wasm-bindgen...
+[INFO]: Optimizing wasm binaries with `wasm-opt`...
+[INFO]: Optional fields missing from Cargo.toml: 'description', 'repository', and 'license'. These are not necessary, but recommended
+[INFO]: ✨   Done in 1m 47s
+[INFO]: 📦   Your wasm pkg is ready to publish at /Users/michelkadi/webdev8hours/wasm/wasm_add/pkg.
+mss-MacBook:wasm_add michelkadi$ python3 -m http.server 8000
+
+Serving HTTP on :: port 8000 (http://[::]:8000/) ...
+::1 - - [01/Oct/2025 08:36:45] "GET / HTTP/1.1" 200 -
+::1 - - [01/Oct/2025 08:36:45] code 404, message File not found
+::1 - - [01/Oct/2025 08:36:45] "GET /favicon.ico HTTP/1.1" 404 -
+
+Languages like c++ and Rust can be compiled down to warm
+
+Nom is a package manager for javascript
+Yarn is another package manager: Yarn is a package manager for JavaScript projects, similar to npm
+
+Common Commands
+* yarn init → create a new project.
+* yarn add <package> → install a package.
+* yarn remove <package> → uninstall a package.
+* yarn install → install all dependencies from package.json.
+* yarn run <script> → run a script defined in package.json.
+npm: Comes bundled with Node.js, so you get it automatically.
+Yarn: Must be installed separately
+
+npm install --global yarn
+===============
+rm -rf .git remove git from project folder
