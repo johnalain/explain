@@ -1,0 +1,191 @@
+https://youtu.be/Ubg3PenEdNw?list=PLEiEAq2VkUUIPrwE2ZFe-07d28SPCxj5x&t=1846
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    
+	public static void main (String[] args) throws java.lang.Exception
+	{
+	    int[] arr = {12, 11, 13, 5, 6};
+        int n = arr.length;
+        insertionsort(arr, n);
+        for (int i = 0; i < n; ++i)
+            System.out.print(arr[i] + " ");
+        System.out.println();
+	}
+	static void insertionsort(int arr[], int n){
+	    int i,key,j;
+	    for(i=1;i<n;i++){
+	        key = arr[i];
+	        j = i-1;
+	        while(j>=0 && arr[j]>key){
+	            arr[j+1]=arr[j];
+	            j=j-1;
+	            }
+	            arr[j+1]=key;
+	    }
+	}
+
+}
+https://youtu.be/Ubg3PenEdNw?t=2150
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	int a =5, *ptr;
+	ptr = &a;
+	cout << "a = " << a<<endl;
+	cout << "a = " << *ptr<<endl;
+
+}
+
+====== type of pointer ======
+Null - void -- wild - dangling
+void syntax : void *var;
+
+int main() {
+	int *ptr = (int *)malloc(sizeof(int));
+        int a=5;
+        ptr = &a;
+        free(ptr);
+        cout<<*ptr;
+         return 0;
+	}
+https://youtu.be/Ubg3PenEdNw?t=2811
+ ======== use cases of pointer ====
+ pointer arithmetic - pointer to pointer - array of pointers - call by value - call by reference
+  we can do different types of arithmetic operations on pointers
+  increment (++) - decrement (--) integers can be added to pointers (+ or +=)integers can be subtracted from pointers (- or -=)
+  note : pointer arithmetic is of no use if not used arrays
+
+  https://youtu.be/Ubg3PenEdNw?t=2838
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+  int arr[3]={2,3,5};
+  int *tr;
+  tr = &arr[0];
+  for(int i = 0; i<3; i++){
+       cout<<*tr<<endl; 
+      tr++;  
+  }
+	}
+        https://youtu.be/Ubg3PenEdNw?t=2984
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	int arr[3]={2,3,5};
+int *ptr;
+ptr = &arr[2];
+for(int i=0;i<3;i++){
+    cout<<*ptr<<endl;
+    ptr--;    
+}
+return 0;
+
+}
+======== adding integer to pointer ====
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+int arr [7]={2,3,5,7,11,13,17};
+int *ptr;
+ptr =&arr[0];
+int n=2;
+for(int i=0;i<7;i++){
+        cout<<*ptr<<endl;
+   ptr=ptr+n;     
+}
+return 0;}
+output:
+2
+5
+11
+17
+775815256
+1
+0
+============subtract integer from pointer===
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+int arr[7]={2,3,5,7,11,13,17};
+int *ptr;
+ptr =&arr[6];
+int n= 2;
+for(int i=0;i<7;i++){
+        cout<<*ptr<<endl;
+        ptr = ptr-n;
+}
+return 0;
+
+}
+Your Output
+17
+11
+5
+2
+1400377584
+123672992
+1400389696
+== https://youtu.be/Ubg3PenEdNw?t=3406 ==
+unary operators * , & are evaluted from right to left in the same exoression
+if a Ppointer points to x variable we can interchange x with *p
+      expression                equivalent expression
+       Y = X + 1                  Y=*P+1
+       X=X+10                     *P = *P+10
+       X+=2                       *P+=2
+       ++X                        ++*p
+       X++                        (*P)++
+===== pointer to pointer =========
+https://youtu.be/Ubg3PenEdNw?t=3518
+
+pointer to pointer syntax:int **p;
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+int var,*ptr1, **ptr2;
+var = 5;
+ptr1=&var;
+ptr2=&ptr1;
+cout<<"var= "<<var<<endl<<"ptr1="<<*ptr1<<endl<<"**ptr2 = "<<**ptr2;
+return 0;
+}
+Your Output
+var= 5
+ptr1=5
+**ptr2 = 5
+========= array pointer ===========
+https://youtu.be/Ubg3PenEdNw?t=3699
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+int a[3]={2,3,5};
+int *ptr[3];
+for(int i=0;i<3;i++){
+      ptr[i] =&a[i];  
+}
+for(int i = 0;i<3;i++){
+      cout<<*ptr[i]<<endl; 
+}
+return 0;
+
+}
+Your Output
+2
+3
+5
+===== call by value ======
+https://youtu.be/Ubg3PenEdNw?t=3864
+
+
+
+
+
